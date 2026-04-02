@@ -25,6 +25,25 @@ This repository contains a bare-metal CAN protocol driver written in C for the S
 - CAN transceiver (e.g., TJA1050, MCP2551)
 - Serial terminal (for UART debugging if used)
 
+### 🪟 Building on Windows (Git Bash)
+
+To build outside of STM32CubeIDE on Windows using the command line:
+
+1. Install [Git Bash](https://git-scm.com/downloads/win)
+
+2. Install the [GNU Arm Embedded Toolchain](https://developer.arm.com/downloads/-/gnu-rm) and add its `bin` directory to your PATH in Git Bash:
+   ```bash
+   export PATH="/c/Program Files (x86)/GNU Arm Embedded Toolchain/10 2021.10/bin:$PATH"
+   ```
+
+3. Run the build script from the repository root:
+   ```bash
+   ./build.sh        # build debug
+   ./build.sh clean  # clean artifacts
+   ```
+
+> **Note:** The `Debug/` makefiles use relative paths so they work from any machine without reconfiguration.
+
 ### 🧩 Integration
 
 1. Add `can.c` and `can.h` to your project.
