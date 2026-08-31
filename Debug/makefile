@@ -63,8 +63,8 @@ all: main-build
 main-build: STM32F103_Peripheral_Driver.elf secondary-outputs
 
 # Tool invocations
-STM32F103_Peripheral_Driver.elf STM32F103_Peripheral_Driver.map: $(OBJS) $(USER_OBJS) C:\Users\Propix\STM32CubeIDE\workspace_1.9.0\STM32F103_Peripheral_Driver\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "STM32F103_Peripheral_Driver.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\Propix\STM32CubeIDE\workspace_1.9.0\STM32F103_Peripheral_Driver\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32F103_Peripheral_Driver.map" -Wl,--gc-sections -static -u _printf_float --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+STM32F103_Peripheral_Driver.elf STM32F103_Peripheral_Driver.map: $(OBJS) $(USER_OBJS) ../STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "STM32F103_Peripheral_Driver.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"../STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32F103_Peripheral_Driver.map" -Wl,--gc-sections -static -u _printf_float --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
